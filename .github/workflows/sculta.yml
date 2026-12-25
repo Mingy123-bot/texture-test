@@ -1,0 +1,20 @@
+name: sculta
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # strict eval = watertight + manifold + every clearance() in the model must pass
+      - run: ./build.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: stl
+          path: parts/*.stl
